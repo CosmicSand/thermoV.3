@@ -34,7 +34,7 @@ function connect(loginData: LoginData): Promise<void> {
   const { username, password, port, topic } = loginData;
 
   const options = {
-    hostname: "mqtt.stsgh.uno",
+    hostname: "mqtt.sgh.com.ua",
     port,
     protocol: "wss" as const,
     path: "/mqtt",
@@ -51,7 +51,7 @@ function connect(loginData: LoginData): Promise<void> {
   state.connectionState = "connecting";
   console.log("MQTT Service: Подключение...");
 
-  const client = mqtt.connect("mqtt://mqtt.stsgh.uno", options);
+  const client = mqtt.connect("mqtt://mqtt.sgh.com.ua", options);
   state.client = client;
 
   return new Promise((resolve, reject) => {
@@ -60,7 +60,8 @@ function connect(loginData: LoginData): Promise<void> {
       state.connectionState = "connected";
       console.log("MQTT Service: Успешно подключено.");
 
-      const fullTopic = `${username}/${topic ? topic + "/" : "#"}`;
+      // const fullTopic = `${username}/${topic ? topic + "/#" : "#"}`;
+      const fullTopic = `${topic.length !== 0 ? topic + "/#" : "rcit/#"}`;
       client.subscribe(fullTopic, (err) => {
         if (err) {
           console.error("MQTT Service: Ошибка подписки", err);
@@ -73,12 +74,18 @@ function connect(loginData: LoginData): Promise<void> {
     });
 
     client.on("message", (_, message) => {
+      console.log(message);
+
       const messageStr = message.toString().slice(0, -1);
       if (messageStr) {
+        console.log(messageStr);
+
         addToAndRefreshObject(messageStr);
         isNeedsAutoSorting(sensorsResponses);
         cardCreation(sensorsResponses);
         sorting(sensorsResponses, statesForSorting);
+      } else {
+        console.log("Fuck");
       }
     });
 

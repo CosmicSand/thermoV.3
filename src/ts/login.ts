@@ -17,6 +17,7 @@ export function addToAndRefreshObject(messageStr: string) {
   if (messageStr.includes(":")) return;
 
   // Трансформація повідомлення в зручну форму. Відокремлення власника та сенсора
+  console.log(messageStr);
 
   const currentResponse = messageStr.split(";");
   const ownerId = currentResponse[0];

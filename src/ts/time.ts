@@ -21,7 +21,7 @@ export function timeSinceLastUpd(sensorId: string, timeStamp: string) {
       currentTauBtn?.classList.add("hidden");
       currentSensor?.classList.remove("sensor-time-alarm");
     }
-  }, 10000);
+  }, 1000);
 
   intObj[sensorId] = interval;
 }

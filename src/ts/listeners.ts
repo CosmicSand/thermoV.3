@@ -25,7 +25,7 @@ export function submitForLoginEventListener() {
     const loginData: LoginData = {
       username: usernameInput.value.trim(),
       password: passwordInput.value.trim(),
-      topic: topicInput.value.toUpperCase().trim(),
+      topic: topicInput.value.trim(),
       port: Number(portInput.value.trim()),
     };
 
